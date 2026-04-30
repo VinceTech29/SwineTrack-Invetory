@@ -12,15 +12,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (Schema::hasTable('users') && ! Schema::hasTable('user')) {
-            Schema::rename('users', 'user');
+        if (Schema::hasTable('user') && ! Schema::hasTable('users')) {
+            Schema::rename('user', 'users');
         }
 
         if (Schema::hasTable('batches') && ! Schema::hasTable('batch')) {
             Schema::rename('batches', 'batch');
         }
 
-        $this->renameColumnIfPresent('user', 'user_password', 'user_password_hash');
+        $this->renameColumnIfPresent('users', 'user_password', 'user_password_hash');
 
         $this->renameColumnIfPresent('supplier', 'supplier_contact_first_name', 'contact_person_first_name');
         $this->renameColumnIfPresent('supplier', 'supplier_contact_last_name', 'contact_person_last_name');

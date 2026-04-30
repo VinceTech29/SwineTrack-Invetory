@@ -31,7 +31,7 @@ class RegisteredUserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:user,user_email'],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,user_email'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 

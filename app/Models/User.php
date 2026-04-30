@@ -14,7 +14,7 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    protected $table = 'user';
+    protected $table = 'users';
 
     protected $primaryKey = 'user_id';
 
@@ -55,7 +55,10 @@ class User extends Authenticatable
 
     public function getAuthPassword(): string
     {
-        return $this->user_password_hash;
+        return (string) ($this->getAttribute('user_password_hash')
+            ?? $this->getAttribute('user_password')
+            ?? $this->getAttribute('password')
+            ?? '');
     }
 
     public function getAuthPasswordName(): string

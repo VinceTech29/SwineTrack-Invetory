@@ -385,9 +385,9 @@ class PosController extends Controller
     private function buildReceipt(int $saleId, float $cashReceived): array
     {
         $sale = DB::table('sale')
-            ->join('user', 'user.user_id', '=', 'sale.user_id')
+            ->join('users', 'users.user_id', '=', 'sale.user_id')
             ->where('sale.sale_id', $saleId)
-            ->select('sale.sale_id', 'sale.sale_date', 'sale.batch_id', 'user.user_email')
+            ->select('sale.sale_id', 'sale.sale_date', 'sale.batch_id', 'users.user_email')
             ->first();
 
         $items = DB::table('sale_item')

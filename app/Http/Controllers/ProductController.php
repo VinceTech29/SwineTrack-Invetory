@@ -19,10 +19,14 @@ class ProductController extends Controller
      */
     public function index(): View
     {
+        $stockColumn = DB::getSchemaBuilder()->hasColumn('inventory', 'current_stock')
+            ? 'inventory.current_stock'
+            : 'inventory.current_stock_kg';
+
         $products = Product::query()
             ->with('category')
             ->leftJoin('inventory', 'inventory.product_id', '=', 'product.product_id')
-            ->select('product.*', 'inventory.current_stock', 'inventory.last_updated_at')
+            ->select('product.*', DB::raw($stockColumn . ' as current_stock'), 'inventory.last_updated_at')
             ->orderBy('product.product_id')
             ->paginate(10)
             ->withQueryString();
